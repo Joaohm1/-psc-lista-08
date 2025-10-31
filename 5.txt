@@ -1,0 +1,27 @@
+package Teste;
+import java.util.Scanner;
+
+public class Teste{
+
+    // Função que calcula o custo final com imposto
+    public static double somaImposto(double taxaImposto, double custo) {
+        double valorFinal = custo + (custo * (taxaImposto / 100));
+        return valorFinal;
+    }
+
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        System.out.print("Digite o custo do produto (antes do imposto): R$ ");
+        double custo = input.nextDouble();
+
+        System.out.print("Digite a taxa de imposto (%): ");
+        double taxa = input.nextDouble();
+
+        double custoFinal = somaImposto(taxa, custo);
+
+        System.out.printf("\nO valor final do produto com imposto é: R$", custoFinal);
+
+        input.close();
+    }
+}

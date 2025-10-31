@@ -1,0 +1,28 @@
+package Teste;
+import java.util.Scanner;
+
+public class Teste {
+
+    // Função que imprime o padrão até n
+    public static void imprimirPadrao(int n) {
+        for (int i = 1; i <= n; i++) {
+            // imprime o número i repetido i vezes
+            for (int j = 1; j <= i; j++) {
+                System.out.print(i + " ");
+            }
+            System.out.println(); // pula linha
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        System.out.print("Digite o valor de n: ");
+        int n = input.nextInt();
+
+        System.out.println("\nPadrão gerado:\n");
+        imprimirPadrao(n); // chamada da função
+
+        input.close();
+    }
+}

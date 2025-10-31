@@ -1,0 +1,27 @@
+package Teste;
+import java.util.Scanner;
+
+public class Teste{
+
+    // Função que retorna 'P' se o número for positivo, e 'N' caso contrário
+    public static char verificarNumero(double numero) {
+        if (numero > 0) {
+            return 'P';
+        } else {
+            return 'N';
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        System.out.print("Digite um número: ");
+        double valor = input.nextDouble();
+
+        char resultado = verificarNumero(valor);
+
+        System.out.println("\nResultado: " + resultado);
+
+        input.close();
+    }
+}

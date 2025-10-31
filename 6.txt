@@ -1,0 +1,54 @@
+package Teste;
+import java.util.Scanner;
+
+public class Teste {
+
+    // Função que faz a conversão e retorna a hora no formato 12h
+    public static int converterHora(int hora24, char[] periodo) {
+        if (hora24 == 0) {
+            periodo[0] = 'A';
+            return 12;
+        } else if (hora24 == 12) {
+            periodo[0] = 'P';
+            return 12;
+        } else if (hora24 > 12) {
+            periodo[0] = 'P';
+            return hora24 - 12;
+        } else {
+            periodo[0] = 'A';
+            return hora24;
+        }
+    }
+
+    // Função para exibir o horário convertido
+    public static void exibirHora(int hora12, int minuto, char periodo) {
+        String sufixo = (periodo == 'A') ? "A.M." : "P.M.";
+        System.out.printf("Hora convertida: %d:%02d %s\n", hora12, minuto, sufixo);
+    }
+
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        char continuar;
+
+        do {
+            System.out.print("Digite a hora (0-23): ");
+            int hora = input.nextInt();
+
+            System.out.print("Digite os minutos (0-59): ");
+            int minuto = input.nextInt();
+
+            char[] periodo = new char[1]; // usado para armazenar 'A' ou 'P'
+            int horaConvertida = converterHora(hora, periodo);
+
+            exibirHora(horaConvertida, minuto, periodo[0]);
+
+            System.out.print("\nDeseja converter outro horário? (S/N): ");
+            continuar = input.next().trim().toUpperCase().charAt(0);
+            System.out.println();
+
+        } while (continuar == 'S');
+
+        System.out.println("Programa encerrado. Obrigado por utilizar!");
+        input.close();
+    }
+}
